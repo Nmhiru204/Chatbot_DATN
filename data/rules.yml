@@ -1,0 +1,27 @@
+version: "3.1"
+
+rules:
+
+- rule: greet user and introduce bot
+  steps:
+    - intent: greet
+    - action: action_set_user_name
+    - action: utter_greet
+    - action: utter_guide_search
+
+- rule: search by category
+  steps:
+    - intent: provide_category
+    - action: action_search_product
+    - action: utter_after_result
+
+- rule: search by brand
+  steps:
+    - intent: provide_brand
+    - action: action_search_product
+    - action: utter_after_result
+
+- rule: search by product name
+  steps:
+    - intent: provide_product_name
+    - action: action_search_product

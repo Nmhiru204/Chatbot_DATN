@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./Backend
+    container_name: magic_backend
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  duckling:
+    image: rasa/duckling
+    container_name: rasa_duckling
+    restart: unless-stopped
+
+  action_server:
+    build:
+      context: .
+      dockerfile: ./actions/Dockerfile
+    container_name: rasa_action_server
+    environment:
+      - BACKEND_URL=http://backend:5000/products/search
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  rasa:
+    image: rasa/rasa:3.6.20
+    container_name: rasa_server
+    ports:
+      - "5005:5005"
+    depends_on:
+      - action_server
+      - duckling
+    restart: unless-stopped

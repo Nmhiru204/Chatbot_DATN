@@ -1,0 +1,46 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - xin chào
+    - chào bạn
+    - alo
+
+- intent: provide_category
+  examples: |
+    - đồng hồ [nam](category)
+    - đồng hồ [nữ](category)
+    - đồng hồ [điện tử](category)
+    - đồng hồ [cơ](category)
+
+- intent: provide_brand
+  examples: |
+    - [casio](brand)
+    - [seiko](brand)
+    - [citizen](brand)
+    - đồng hồ hãng [casio](brand)
+
+- intent: provide_product_name
+  examples: |
+    - [MTP-1384](product_name)
+    - [G-Shock](product_name)
+
+- intent: provide_price_range
+  examples: |
+    - dưới [2 triệu](price_range)
+    - từ [2 đến 5 triệu](price_range)
+    - khoảng [3 triệu](price_range)
+
+- intent: affirm
+  examples: |
+    - có
+    - ok
+    - được
+
+- intent: deny
+  examples: |
+    - không
+    - thôi

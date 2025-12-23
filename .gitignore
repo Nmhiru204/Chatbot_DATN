@@ -1,0 +1,22 @@
+# Rasa
+models/
+.rasa/
+.cache/
+__pycache__/
+*.tar.gz
+
+# ML
+.keras/
+.tensorflow/
+
+# Logs
+logs/
+*.log
+
+# Env
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

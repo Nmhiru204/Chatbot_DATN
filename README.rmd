@@ -1,0 +1,54 @@
+chạy docker 
+docker compose up -d
+
+train rasa
+docker compose exec rasa rasa train
+
+
+load lại rasa
+docker compose restart rasa
+
+load lại action nếu sửa 
+docker compose restart action_server
+
+
+kiểm tra lỗi trong actions
+docker compose logs action_server --follow
+
+
+kiểm tra docker trên máy cmd desktop
+docker ps -a
+
+
+Xoá tất cả container hoặc dừng
+docker container prune
+
+
+đi kiếm những thằng mồ côi trong docker để xóa
+docker stop $(docker ps -aq)
+docker rm $(docker ps -aq)
+docker compose up -d
+
+
+
+credentials.yml     Sửa khi: thêm kênh khác (socket.io, FB, Zalo…), hoặc tắt/bật REST.
+endpoints.yml       Sửa khi: đổi tên service/địa chỉ action server.
+domain.yml          Sửa khi: thêm intent/response/action mới. Sửa xong phải train.
+nlu.yml             Sửa khi: bổ sung/điều chỉnh câu mẫu, synonym, regex. Sửa xong phải train.
+rules.yml           Sửa khi: muốn phản xạ 1-bước, fallback, form, handoff. Sửa xong phải train.
+stories.yml         Sửa khi: muốn bot nhớ luồng dài hơn 1 bước. Sửa xong phải train.
+
+
+
+
+leave_type          Loại nghỉ (nghỉ phép, nghỉ ốm, đi công tác, v.v.)
+from_date           Ngày bắt đầu vắng
+to_date             Ngày kết thúc vắng
+from_time           Giờ bắt đầu (nếu cần)
+to_time             Giờ kết thúc (nếu cần)
+note                Ghi chú bổ sung
+
+{
+  "sender": "user1",
+  "message": "Tôi muốn đăng ký vắng"
+}

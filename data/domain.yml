@@ -1,0 +1,84 @@
+version: "3.1"
+
+intents:
+  - greet
+  - affirm
+  - deny
+  - search_product
+  - provide_category
+  - provide_product_name
+  - provide_brand
+  - provide_price_range
+
+entities:
+  - category
+  - product_name
+  - brand
+  - price_range
+
+slots:
+  user_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  category:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: category
+
+  product_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: product_name
+
+  brand:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: brand
+
+  price_range:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: price_range
+
+responses:
+
+  utter_greet:
+    - text: |
+        Xin chào {user_name} 👋  
+        Chúc bạn một ngày thật tuyệt vời ✨  
+
+        Mình là trợ lý ảo của **MagicWatches Store** ⌚  
+        Hiện tại mình có thể giúp bạn **tìm kiếm và gợi ý các mẫu đồng hồ** phù hợp.
+
+        Không biết hôm nay bạn đang **quan tâm đến loại đồng hồ nào** ạ?
+
+  utter_guide_search:
+    - text: |
+        Bạn có thể nói ví dụ như:
+        • đồng hồ **nam**
+        • đồng hồ **nữ**
+        • đồng hồ **điện tử**
+        • đồng hồ **cơ**
+        • hoặc theo **thương hiệu** như Casio, Seiko, Citizen
+
+  utter_after_result:
+    - text: |
+        Bạn có muốn mình lọc thêm theo:
+        • **thương hiệu**
+        • **mức giá**
+        • hay **tên sản phẩm cụ thể** không ạ? 😊
+
+actions:
+  - action_set_user_name
+  - action_search_product
